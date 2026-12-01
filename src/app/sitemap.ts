@@ -5,6 +5,11 @@ import { postPath } from '@/lib/post-url'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.losangelescheckcashing.com'
 
+// Without this the sitemap is baked at build time and goes stale between
+// deploys — new blog posts were missing from it for months. Regenerate hourly,
+// matching the blog pages' own revalidation.
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL + '/', lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
